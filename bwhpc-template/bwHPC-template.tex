@@ -1,0 +1,241 @@
+%%%%% 10. bwHPC Symposium 2024 %%%%%
+
+%%% START: Mandatory header %%%
+% Turn on warnings because of bad style
+\RequirePackage[l2tabu,orthodox]{nag}
+
+% Document class scrartcl
+\documentclass[
+  paper       = a4,
+  headheight  = 16pt,
+  footheight  = 16pt,
+  fontsize    = 10pt,
+  twoside     = true,
+]{scrartcl}
+
+% Postscript type 1 fonts
+% For Xelatex/Lualatex
+%\usepackage{fontspec}
+% For pdflatex
+\usepackage[utf8]{inputenc}
+% Latin modern font
+\usepackage{lmodern}
+
+% Language settings, please select one
+% English
+\input{../bwhpc-layout/english.tex}
+% or German
+% \input{../bwhpc-layout/german.tex}
+
+% LaTeX bibliography style, please select one
+% biblatex with bibtex fallback (old)
+\input{../bwhpc-layout/bibtex.tex}
+% Use modern biblatex + biber -> New Texlive or Overleaf
+% See url for setup with your favorite editor:
+% https://tex.stackexchange.com/questions/154751/biblatex-with-biber-configuring-my-editor-to-avoid-undefined-citations
+% \input{../bwhpc-layout/biber.tex}
+% Change this to your bib file
+\addbibresource{literature.bib}
+
+% Include bwHPC-Style formatting at the END
+\input{../bwhpc-layout/layout.tex}
+
+
+%%% START: Mandatory document configuration %%%
+
+% Start document
+\begin{document}
+
+% add author info, please add main author to author.tex
+\input{author.tex}
+
+% Main title
+\title{\MainTitle}
+
+% Subtilte, if available
+\subtitle{\SubTitle}
+
+% Authors, ORCID optional
+\author{%
+    \hyperref[sec:cauthor]{\MainAuthor}\,\orcidlogo{https://orcid.org/0000-0003-4886-736X}
+    \and Dirk von Suchodoletz\,\orcidlogo{https://orcid.org/0000-0002-4382-5104}
+    \and Bernd Wiebelt\,\orcidlogo{https://orcid.org/0000-0003-2771-4524}
+}
+\affiliation{eScience Abteilung, Albert-Ludwigs-Universität, Freiburg,
+    Deutschland}
+
+% For multiple affiliations use markers like *, dag, etc.
+%\author{%
+%  \hyperref[sec:cauthor]{\MainAuthor}\textsuperscript{*}
+%  \and Bernd Wiebelt\textsuperscript{*}
+%  \and Dirk von Suchodoletz\textsuperscript{*}
+%  \and Bernd Brot\textsuperscript{\dag}
+%}
+%\affiliation{%
+%  \textsuperscript{*}{eScience, Universität Freiburg, Freiburg i. Br., Deutschland\\
+%  \textsuperscript{\dag}Kika, 99081 Erfurt, Germany
+%}
+
+%%% END: Mandatory document configuration %%%
+
+%%% START: Header configuration and PDF title %%%
+
+% Define header
+\rohead{\HeadTitle}
+\lehead{\MainAuthor~et~al.}
+
+\hypersetup{
+  pdftitle={\FullTitle},
+  pdfauthor={\MainAuthor~et~al.},
+}
+
+% Set page for paper
+\setcounter{page}{\Page}
+
+% Print title
+\maketitle
+
+%%% END: Header configuration and PDF title %%%
+
+
+%%% Start: Document %%%
+
+\begin{abstract}
+This is a style guide for contributions for the bwHPC Symposium 2024 in Freiburg.
+Please read carefully.
+\end{abstract}
+
+
+% Section 1
+\section{Formatting}
+
+The following sections define the layout specifically for contributions for the bwHPC Symposium 2024 in Freiburg.
+Please read carefully.
+
+If your code does not compile or you have errors or other questions,
+just send us the file or ask us how to solve it.
+We will correct and re-format all submissions before publication.
+
+% Section 1.1
+\subsection{Language Settings}
+Please use language specific formatting, except for dates.
+
+% Section 1.1.1
+\subsubsection{Dates}
+Dates must be formatted dd.mm.yyyy (e.g. 31.01.2018) unless it is code, shell
+output or file name.
+
+% Section 1.1.2
+\subsubsection{Quotes}
+This text is \enquote{quoted \enquote{automatically}} using
+\enquote{csquotes}\footnote{csquotes: \url{https://ctan.org/pkg/csquotes}, visited on 31.01.2024.}.
+Don't forget to \enquote{always} end your quote, otherwise your file won't compile.
+You can allways force \enquote*{inner/single} quotes.
+
+% Section 1.1.2.1
+\paragraph{German Umlauts}
+German umlauts can be activated either by adding\lstinline|\"| in front of \"a
+letter or by using \verb|\usepackage[utf8]{inputenc}| (alread enabled in
+\lstinline|layout.tex|) and just wtiting \enquote{ä}.
+We will probably use \enquote{xelatex} with \verb|\usepackage{fontspec}| for the final document.
+Feel free to change that yourself in the header.
+
+% Section 1.2
+\subsection{Citation}
+For citations use Bibtex or Biber. Default is Biblatex with Bibtex8 backend but
+consider using Biblatex and Biber (see header for more information).
+Include your Bibtex/Biber file with \verb|\addbibresource{}| e.g.
+\verb|\addbibresource{literature.bib}|.
+The final document will use Biber, which offer much more options.
+If you want to try it out, you should first convert your bib file to Biblatex e.g. with Jabref.
+
+Use \verb|\parencite{<ref>}| for citations.\footnote{Biblatex: \url{https://ctan.org/pkg/biblatex}, visited on 31.01.2024.}
+In the foramt directory you can find an example file for a Biblatex file with the publication
+\enquote{bwForCluster NEMO. Forschungscluster für die Wissenschaft}\parencite{bwhpc2019:janczyk_bwforcluster}.
+
+\subsection{Units}
+For units use the small space \lstinline|'10\,GB'|, e.g. 10\,GB.
+You can use packages \enquote{units}\footnote{units: \url{https://ctan.org/pkg/units}, visited on 31.01.2024},
+\enquote{siunitx}\footnote{siunitx: \url{https://ctan.org/pkg/siunitx}, visited on 31.01.2024}, as well.
+Please use SI units/prefixes\footnote{Metric Prefixes: \url{https://en.wikipedia.org/wiki/Metric_prefix}, visited on 31.01.2024..}
+
+\subsection{Sections}
+The following sections exist for scrartcl. Sections have no end punctuation.
+Paragraphs need to be punctuated at the end.
+\verb|\section|,
+\verb|\subsection|,
+\verb|\subsubsection| and
+\verb|\paragraph|,
+\verb|\subparagraph|,
+expample:
+\begin{verbatim}
+\section{This is a First-Order Title}
+\subsection{This is a Second-Order Title}
+\subsubsection{This is a Third-Order Title}
+\paragraph{This is a Fourth-Order Title.}
+\subparagraph{This is a Fifth-Order Title.}
+\end{verbatim}
+
+\subsection{Listings and Code}
+
+For listings and code we suggest using \enquote{lstlisting}.
+\begin{lstlisting}[language=Python, caption=Implementation of ..., label=lst:python]
+    import numpy as np
+    ...
+\end{lstlisting}
+
+\section{Compiling \LaTeX}
+
+For \enquote{classic} Pdflatex and Bibtex,
+you can try to compile your files using the following commands:
+\begin{lstlisting}[language=Bash]
+    pdflatex bwHPC-template.tex
+    bibtex bwHPC-template
+    pdflatex bwHPC-template.tex
+    pdflatex bwHPC-template.tex
+\end{lstlisting}
+
+For Xelatex/Lualatex and Biber,
+you can try to compile your files using the following commands:
+\begin{lstlisting}[language=Bash]
+    xelatex bwHPC-template.tex
+    biber bwHPC-template
+    xelatex bwHPC-template.tex
+    xelatex bwHPC-template.tex
+\end{lstlisting}
+
+You can mix and match.
+We will probably use Xelatex and Biblatex/Biber for the final document.
+This document was tested with Texlive 2020-2023.
+
+The Overleaf link for this template is:\\
+\url{https://www.overleaf.com/read/mwqtxndcsjgx#2b4c11}
+
+%%% END: Document %%%
+
+%%% START: Corresponding Author %%%
+
+% Select EN or DE
+% English
+\subsubsection*{Corresponding Author}
+% or German
+%\subsubsection*{Korrespondenzautor}
+\label{sec:cauthor}
+\normalsize{%
+    Michael Janczyk:~\email{michael.janczyk@rz.uni-freiburg.de}\\
+    eScience Abteilung, Rechenzentrum Albert-Ludwigs-Universität Freiburg,\\
+    Hermann-Herder-Str. 10, 79104 Freiburg, Deutschland%
+}
+\subsubsection*{ORCID} % Optional
+\normalsize{%
+   Michael Janczyk\,\orcid{https://orcid.org/0000-0003-4886-736X}\\
+   Dirk von Suchodoletz\,\orcid{https://orcid.org/0000-0002-4382-5104}\\
+   Bernd Wiebelt\,\orcid{https://orcid.org/0000-0003-2771-4524}\\
+}
+
+%%% END: Corresponding Author %%%
+
+% Print bibliography at end of your document
+\printbibliography
+
+\end{document}
