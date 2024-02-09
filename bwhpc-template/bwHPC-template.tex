@@ -11,6 +11,7 @@
   footheight  = 16pt,
   fontsize    = 10pt,
   twoside     = true,
+  titlepage   = true,
 ]{scrartcl}
 
 % Postscript type 1 fonts
@@ -40,6 +41,7 @@
 % Include bwHPC-Style formatting at the END
 \input{../bwhpc-layout/layout.tex}
 
+%%% END: Mandatory header %%%
 
 %%% START: Mandatory document configuration %%%
 
@@ -47,43 +49,70 @@
 \begin{document}
 
 % add author info, please add main author to author.tex
-% \input{author.tex}
-\include{bwhpc-layout/titlepage}
-% % Main title
-% \title{\MainTitle}
+\input{author.tex}
 
-% % Subtilte, if available
-% \subtitle{\SubTitle}
-% \stitle{\SubTitle}
+% Titlepage
+\begin{titlepage}
+\raggedright
+\vspace*{.05\textheight}
+{\usekomafont{title}\Huge \MainTitle\par}
 
-% % Authors, ORCID optional
-% \author{%
-%     \hyperref[sec:cauthor]{\MainAuthor}\,\orcidlogo{https://orcid.org/0000-0003-4886-736X}
-%     \and Dirk von Suchodoletz\,\orcidlogo{https://orcid.org/0000-0002-4382-5104}
-%     \and Bernd Wiebelt\,\orcidlogo{https://orcid.org/0000-0003-2771-4524}
-% }
-% \affiliation{eScience Abteilung, Albert-Ludwigs-Universität, Freiburg,
-%     Deutschland}
+% Remove following two lines if no sublitle available
+\vspace{\baselineskip}
+{\usekomafont{subtitle}\SubTitle\par}
 
-% For multiple affiliations use markers like *, dag, etc.
-%\author{%
-%  \hyperref[sec:cauthor]{\MainAuthor}\textsuperscript{*}
-%  \and Bernd Wiebelt\textsuperscript{*}
-%  \and Dirk von Suchodoletz\textsuperscript{*}
-%  \and Bernd Brot\textsuperscript{\dag}
-%}
-%\affiliation{%
-%  \textsuperscript{*}{eScience, Universität Freiburg, Freiburg i. Br., Deutschland\\
-%  \textsuperscript{\dag}Kika, 99081 Erfurt, Germany
-%}
+% Space, please leave alone
+\vspace{1,5\baselineskip}
 
-%%% END: Mandatory document configuration %%%
+% Use when all authors have same affilaition
+% Authors
+{\usekomafont{author}
+% One author per line
+% Corresponding author, move to back if not main author
+\hyperref[sec:cauthor]{\MainAuthor}\,\orcidlogo{https://orcid.org/0000-0003-4886-736X},
+Dirk von Suchodoletz\,\orcidlogo{https://orcid.org/0000-0002-4382-5104},
+Bernd Wiebelt\,\orcidlogo{https://orcid.org/0000-0003-2771-4524}
+\par}
 
-%%% START: Header configuration and PDF title %%%
+% Affiliation
+\vspace{\baselineskip}
+{\usekomafont{author}
+% Change affiliation
+\small eScience Abteilung, Albert-Ludwigs-Universität, Freiburg, Deutschland
+\par}
 
-% % Define header
-% \rohead{\HeadTitle}
-% \lehead{\MainAuthor~et~al.}
+% % For multiple affiliations use markers like *, dag, etc.
+% % Authors
+% {\usekomafont{author}
+% % One author per line
+% % Corresponding author, move to back if not main author
+% \hyperref[sec:cauthor]{\MainAuthor}\textsuperscript{*},
+% Bernd Wiebelt\textsuperscript{*},
+% Dirk von Suchodoletz\textsuperscript{*},
+% Bernd Brot\textsuperscript{\dag}
+% \par}
+
+% % Affiliation
+% \vspace{\baselineskip}
+% {\usekomafont{author}
+% % Change affiliation
+% \small \textsuperscript{*}{eScience, Universität Freiburg, Freiburg i. Br., Deutschland
+% \\
+% \small \textsuperscript{\dag}Kika, 99081 Erfurt, Germany
+% \par}
+
+\vspace{\baselineskip}
+\let\endtitlepage\relax
+\end{titlepage}
+% Titlepage end
+
+% %%% END: Mandatory document configuration %%%
+
+% %%% START: Header configuration and PDF title %%%
+
+% Define header
+\rohead{\HeadTitle}
+\lehead{\MainAuthor~et~al.}
 
 \hypersetup{
   pdftitle={\FullTitle},
@@ -92,9 +121,6 @@
 
 % Set page for paper
 \setcounter{page}{\Page}
-
-% % Print title
-\maketitle
 
 %%% END: Header configuration and PDF title %%%
 

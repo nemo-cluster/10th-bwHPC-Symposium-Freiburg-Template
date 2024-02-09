@@ -156,7 +156,8 @@ emphstyle={[7]\color{keywordcolour}\bfseries},
   \renewenvironment{abstract}
     {\normalsize
       \list{}{
-	\setlength{\leftmargin}{0.05\textwidth}%
+	% \setlength{\leftmargin}{0.05\textwidth}%
+    \setlength{\leftmargin}{0\textwidth}%
 	\setlength{\rightmargin}{\leftmargin}%
       }%
       \item\relax}
@@ -177,7 +178,7 @@ emphstyle={[7]\color{keywordcolour}\bfseries},
 \newcommand*{\cauthor}[1]{\def\CAuthor{#1}}
 \newcommand*{\headtitle}[1]{\def\HeadTitle{#1}}
 \newcommand*{\maintitle}[1]{\def\MainTitle{#1}}
-% \newcommand*{\subt}[1]{\def\SubTitle{#1}}
+\newcommand*{\subt}[1]{\def\SubTitle{#1}}
 \newcommand*{\fulltitle}[1]{\def\FullTitle{#1}}
 \newcommand*{\orcidauth}[1]{\def\OrcID{#1}}
 \newcommand*{\orcid}[1]{\href{#1}{\includegraphics[height=10pt]{../bwhpc-layout/orcidlogo.pdf}\,\nolinkurl{#1}}}
