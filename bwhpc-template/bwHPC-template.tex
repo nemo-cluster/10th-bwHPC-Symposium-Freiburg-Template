@@ -47,22 +47,23 @@
 \begin{document}
 
 % add author info, please add main author to author.tex
-\input{author.tex}
+% \input{author.tex}
+\include{bwhpc-layout/titlepage}
+% % Main title
+% \title{\MainTitle}
 
-% Main title
-\title{\MainTitle}
+% % Subtilte, if available
+% \subtitle{\SubTitle}
+% \stitle{\SubTitle}
 
-% Subtilte, if available
-\subtitle{\SubTitle}
-
-% Authors, ORCID optional
-\author{%
-    \hyperref[sec:cauthor]{\MainAuthor}\,\orcidlogo{https://orcid.org/0000-0003-4886-736X}
-    \and Dirk von Suchodoletz\,\orcidlogo{https://orcid.org/0000-0002-4382-5104}
-    \and Bernd Wiebelt\,\orcidlogo{https://orcid.org/0000-0003-2771-4524}
-}
-\affiliation{eScience Abteilung, Albert-Ludwigs-Universität, Freiburg,
-    Deutschland}
+% % Authors, ORCID optional
+% \author{%
+%     \hyperref[sec:cauthor]{\MainAuthor}\,\orcidlogo{https://orcid.org/0000-0003-4886-736X}
+%     \and Dirk von Suchodoletz\,\orcidlogo{https://orcid.org/0000-0002-4382-5104}
+%     \and Bernd Wiebelt\,\orcidlogo{https://orcid.org/0000-0003-2771-4524}
+% }
+% \affiliation{eScience Abteilung, Albert-Ludwigs-Universität, Freiburg,
+%     Deutschland}
 
 % For multiple affiliations use markers like *, dag, etc.
 %\author{%
@@ -80,9 +81,9 @@
 
 %%% START: Header configuration and PDF title %%%
 
-% Define header
-\rohead{\HeadTitle}
-\lehead{\MainAuthor~et~al.}
+% % Define header
+% \rohead{\HeadTitle}
+% \lehead{\MainAuthor~et~al.}
 
 \hypersetup{
   pdftitle={\FullTitle},
@@ -92,7 +93,7 @@
 % Set page for paper
 \setcounter{page}{\Page}
 
-% Print title
+% % Print title
 \maketitle
 
 %%% END: Header configuration and PDF title %%%
