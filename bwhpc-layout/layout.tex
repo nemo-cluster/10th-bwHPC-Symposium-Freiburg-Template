@@ -143,12 +143,26 @@ emphstyle={[7]\color{keywordcolour}\bfseries},
 \clearpairofpagestyles
 \setkomafont{pageheadfoot}{\sffamily}
 \setkomafont{pagination}{\sffamily}
+\setkomafont{title}{\huge \sffamily \textbf}
+\setkomafont{subtitle}{\large \sffamily \textbf}
 \setkomafont{author}{\sffamily}
 \setkomafont{date}{\sffamily}
 \setkomafont{dedication}{\sffamily}
 \setkomafont{publishers}{\sffamily}
 \setkomafont{subject}{\sffamily}
 \setkomafont{titlehead}{\scshape}
+
+% Add titlehead to titlepage
+\DeclareNewLayer[%
+  headsep,
+  foreground,
+  contents={%
+    \begin{minipage}[t]{\textwidth}%
+      \usekomafont{titlehead}{\csname @titlehead\endcsname\par}%
+    \end{minipage}\par}
+]{titlehead}
+\DeclarePageStyleByLayers{titlepage}{titlehead}
+\AddToHook{cmd/maketitle/after}{\thispagestyle{titlepage}}
 
 % Abstract neu definieren
 \makeatletter
@@ -176,6 +190,7 @@ emphstyle={[7]\color{keywordcolour}\bfseries},
 
 \newcommand*{\mainauthor}[1]{\def\MainAuthor{#1}}
 \newcommand*{\cauthor}[1]{\def\CAuthor{#1}}
+\newcommand*{\booktitle}{Proceedings of the 10th bwHPC Symposium}
 \newcommand*{\headtitle}[1]{\def\HeadTitle{#1}}
 \newcommand*{\maintitle}[1]{\def\MainTitle{#1}}
 \newcommand*{\subt}[1]{\def\SubTitle{#1}}
@@ -203,6 +218,3 @@ emphstyle={[7]\color{keywordcolour}\bfseries},
   pdfsubject  = {Proceedings of the 10th bwHPC Symposium, Freiburg September 2024},
   pdfkeywords = {bwHPC, HPC, 10th bwHPC Symposium},
 }
-
-% add title head for proceedings
-\titlehead{Proceedings of the 10th bwHPC Symposium}

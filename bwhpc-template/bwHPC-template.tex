@@ -13,6 +13,8 @@
   twoside     = true,
   titlepage   = true,
 ]{scrartcl}
+% Set text to sfseries
+\renewcommand*{\familydefault}{\sfdefault}
 
 % Postscript type 1 fonts
 % For Xelatex/Lualatex
@@ -45,47 +47,63 @@
 
 %%% START: Mandatory document configuration %%%
 
-% Start document
-\begin{document}
-
 % add author info, please add main author to author.tex
 \input{author.tex}
 
+% Start document
+\begin{document}
+
 % Titlepage
 \begin{titlepage}
+% DO NOT CHANGE following 4 lines
+\thispagestyle{myheadings}
+\markright{\usekomafont{titlehead}\booktitle}
 \raggedright
 \vspace*{.05\textheight}
-{\usekomafont{title}\Huge \MainTitle\par}
 
-% Remove following two lines if no sublitle available
+% Title, will be read from author.tex
+{\usekomafont{title}
+\MainTitle % will be read from author.tex, or change here directly
+\par}
+
+% Remove following 4 lines if no sublitle available
+\vspace{0.5\baselineskip}
+{\usekomafont{subtitle}
+\SubTitle % will be read from author.tex, or change here directly
+\par}
+
+% DO NOT CHANGE following line
 \vspace{\baselineskip}
-{\usekomafont{subtitle}\SubTitle\par}
 
-% Space, please leave alone
-\vspace{1,5\baselineskip}
-
-% Use when all authors have same affilaition
+% AUTHORS
+% Use when all authors have same affilaition, else see below
 % Authors
 {\usekomafont{author}
+% Corresponding author and ORCID, see last sections of this document
+% \hyperref[sec:cauthor]{AUTHOR} is an anchor to the corresponding author, please change if not main author
 % One author per line
-% Corresponding author, move to back if not main author
-\hyperref[sec:cauthor]{\MainAuthor}\,\orcidlogo{https://orcid.org/0000-0003-4886-736X},
-Dirk von Suchodoletz\,\orcidlogo{https://orcid.org/0000-0002-4382-5104},
-Bernd Wiebelt\,\orcidlogo{https://orcid.org/0000-0003-2771-4524}
+\hyperref[sec:cauthor]{\MainAuthor}% will be read from author.tex, or change here directly
+    \,\orcidlogo{https://orcid.org/0000-0003-4886-736X},
+Dirk von Suchodoletz%
+    \,\orcidlogo{https://orcid.org/0000-0002-4382-5104},
+Bernd Wiebelt%
+    \,\orcidlogo{https://orcid.org/0000-0003-2771-4524}
 \par}
 
 % Affiliation
-\vspace{\baselineskip}
+\vspace{.5\baselineskip}
 {\usekomafont{author}
 % Change affiliation
-\small eScience Abteilung, Albert-Ludwigs-Universität, Freiburg, Deutschland
+\small
+eScience Abteilung, Albert-Ludwigs-Universität, Freiburg, Deutschland
 \par}
 
 % % For multiple affiliations use markers like *, dag, etc.
 % % Authors
 % {\usekomafont{author}
+% % Corresponding author and ORCID, see last sections of this document
+% % \hyperref[sec:cauthor]{AUTHOR} is an anchor to the corresponding author, please change if not main author
 % % One author per line
-% % Corresponding author, move to back if not main author
 % \hyperref[sec:cauthor]{\MainAuthor}\textsuperscript{*},
 % Bernd Wiebelt\textsuperscript{*},
 % Dirk von Suchodoletz\textsuperscript{*},
@@ -93,15 +111,20 @@ Bernd Wiebelt\,\orcidlogo{https://orcid.org/0000-0003-2771-4524}
 % \par}
 
 % % Affiliation
-% \vspace{\baselineskip}
+% \vspace{.5\baselineskip}
 % {\usekomafont{author}
 % % Change affiliation
-% \small \textsuperscript{*}{eScience, Universität Freiburg, Freiburg i. Br., Deutschland
+% \small
+% % Affiliation 1
+% \textsuperscript{*}{eScience, Universität Freiburg, Freiburg i. Br., Deutschland
 % \\
-% \small \textsuperscript{\dag}Kika, 99081 Erfurt, Germany
+% \small
+% % Affiliation 2
+% \textsuperscript{\dag}Kika, 99081 Erfurt, Germany
 % \par}
 
-\vspace{\baselineskip}
+% DO NOT CHANGE following 4 lines
+\vspace{1.5\baselineskip}
 \let\endtitlepage\relax
 \end{titlepage}
 % Titlepage end
@@ -111,9 +134,10 @@ Bernd Wiebelt\,\orcidlogo{https://orcid.org/0000-0003-2771-4524}
 % %%% START: Header configuration and PDF title %%%
 
 % Define header
-\rohead{\HeadTitle}
-\lehead{\MainAuthor~et~al.}
+\rohead{\HeadTitle} % will be read from author.tex, or change here directly
+\lehead{\MainAuthor~et~al.} % will be read from author.tex, or change here directly
 
+% Write PDF information
 \hypersetup{
   pdftitle={\FullTitle},
   pdfauthor={\MainAuthor~et~al.},
@@ -240,7 +264,7 @@ The Overleaf link for this template is:\\
 
 %%% END: Document %%%
 
-%%% START: Corresponding Author %%%
+%%% START: Corresponding Author and ORCID %%%
 
 % Select EN or DE
 % English
@@ -248,19 +272,16 @@ The Overleaf link for this template is:\\
 % or German
 %\subsubsection*{Korrespondenzautor}
 \label{sec:cauthor}
-\normalsize{%
-    Michael Janczyk:~\email{michael.janczyk@rz.uni-freiburg.de}\\
-    eScience Abteilung, Rechenzentrum Albert-Ludwigs-Universität Freiburg,\\
-    Hermann-Herder-Str. 10, 79104 Freiburg, Deutschland%
-}
-\subsubsection*{ORCID} % Optional
-\normalsize{%
-   Michael Janczyk\,\orcid{https://orcid.org/0000-0003-4886-736X}\\
-   Dirk von Suchodoletz\,\orcid{https://orcid.org/0000-0002-4382-5104}\\
-   Bernd Wiebelt\,\orcid{https://orcid.org/0000-0003-2771-4524}\\
-}
+Michael Janczyk:~\email{michael.janczyk@rz.uni-freiburg.de}\\
+eScience Abteilung, Rechenzentrum Albert-Ludwigs-Universität Freiburg,\\
+Hermann-Herder-Str. 10, 79104 Freiburg, Deutschland
 
-%%% END: Corresponding Author %%%
+\subsubsection*{ORCID} % Optional, else remove
+Michael Janczyk\,\orcid{https://orcid.org/0000-0003-4886-736X}\\
+Dirk von Suchodoletz\,\orcid{https://orcid.org/0000-0002-4382-5104}\\
+Bernd Wiebelt\,\orcid{https://orcid.org/0000-0003-2771-4524}
+
+%%% END: Corresponding Author and ORCID %%%
 
 % Print bibliography at end of your document
 \printbibliography
