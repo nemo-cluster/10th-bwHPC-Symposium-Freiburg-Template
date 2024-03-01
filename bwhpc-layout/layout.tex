@@ -9,8 +9,10 @@
   inner       = 23mm,
   footskip    = 20mm,
   heightrounded,
-%   showframe,
+  % showframe,
 ]{geometry}
+% space between text and footnote
+\setlength{\skip\footins}{20pt}
 
 % xcolors
 \usepackage{xcolor}
@@ -49,6 +51,7 @@
 %\usepackage[utf8]{inputenc}
 % Latin modern font
 \usepackage{lmodern}
+\renewcommand*{\familydefault}{\rmdefault}
 
 % for \FloatBarrier
 \usepackage{placeins}
@@ -80,13 +83,18 @@
 \usepackage{textcomp} % enable straight quotes in listings package
 \usepackage{listings}
 \lstset{
-  upquote         = true, % straight quotes
-  captionpos      = b, % bottom
-  frame           = shadowbox,
-  rulecolor       = \color{black!40},
-  rulesepcolor    = \color{lightgray!60},
-  aboveskip       = \bigskipamount,
-  escapechar      = \@ % ignore latex
+  upquote           = true, % straight quotes
+  captionpos        = b, % bottom
+  frame             = shadowbox,
+  framesep          = 5pt,
+  framexleftmargin  = -5pt,
+  framexrightmargin = -10pt,
+  rulecolor         = \color{black!40},
+  rulesepcolor      = \color{lightgray!60},
+  aboveskip         = \bigskipamount,
+  numberstyle       = {\scriptsize},
+  numbersep         = -8pt,
+  % numbers           = left
 }
 \makeatletter
 \lstdefinestyle{mylststyle}{
@@ -125,6 +133,8 @@ emphstyle={[7]\color{keywordcolour}\bfseries},
 }
 
 % hyperref package
+% change font to itshape
+\renewcommand\UrlFont{\rmfamily\itshape}
 \usepackage[%
   colorlinks  = true,%
   allcolors   = black,%
@@ -134,6 +144,7 @@ emphstyle={[7]\color{keywordcolour}\bfseries},
   pageanchor,%
   pdfdisplaydoctitle,%
   psdextra,%
+  frenchlinks=true,
   final%
 ]{hyperref}
 \usepackage{doi}
@@ -141,16 +152,19 @@ emphstyle={[7]\color{keywordcolour}\bfseries},
 % Header/Footer
 \usepackage[headsepline]{scrlayer-scrpage}
 \clearpairofpagestyles
-\setkomafont{pageheadfoot}{\sffamily}
-\setkomafont{pagination}{\sffamily}
-\setkomafont{title}{\huge \sffamily \textbf}
-\setkomafont{subtitle}{\large \sffamily \textbf}
-\setkomafont{author}{\sffamily}
-\setkomafont{date}{\sffamily}
-\setkomafont{dedication}{\sffamily}
-\setkomafont{publishers}{\sffamily}
-\setkomafont{subject}{\sffamily}
-\setkomafont{titlehead}{\scshape}
+\setkomafont{pageheadfoot}{\footnotesize \rmfamily}
+\setkomafont{pagination}{\rmfamily}
+% KSP narrow spacing
+\setkomafont{title}{\linespread{1} \huge \rmfamily \textbf}
+\setkomafont{subtitle}{\linespread{1} \large \rmfamily \textbf}
+\setkomafont{author}{{\linespread{1} \rmfamily}}
+\setkomafont{date}{\rmfamily}
+\setkomafont{dedication}{{\linespread{1} \rmfamily}}
+\setkomafont{publishers}{\rmfamily}
+\setkomafont{subject}{\rmfamily}
+\setkomafont{titlehead}{\rmfamily}
+% KSP narrow spacing
+\addtokomafont{disposition}{\linespread{1} \rmfamily}
 
 % Add titlehead to titlepage
 \DeclareNewLayer[%
@@ -165,19 +179,19 @@ emphstyle={[7]\color{keywordcolour}\bfseries},
 \AddToHook{cmd/maketitle/after}{\thispagestyle{titlepage}}
 
 % Abstract neu definieren
-\makeatletter
-\@ifclassloaded{scrbook}{}{
-  \renewenvironment{abstract}
-    {\normalsize
-      \list{}{
-	% \setlength{\leftmargin}{0.05\textwidth}%
-    \setlength{\leftmargin}{0\textwidth}%
-	\setlength{\rightmargin}{\leftmargin}%
-      }%
-      \item\relax}
-      {\endlist}
-  }
-\makeatother
+% \makeatletter
+% \@ifclassloaded{scrbook}{}{
+%   \renewenvironment{abstract}
+%     {\normalsize
+%       \list{}{
+% 	% \setlength{\leftmargin}{0.05\textwidth}%
+%     \setlength{\leftmargin}{0\textwidth}%
+% 	\setlength{\rightmargin}{\leftmargin}%
+%       }%
+%       \item\relax}
+%       {\endlist}
+%   }
+% \makeatother
 
 % Remove parskip on items
 \makeatletter

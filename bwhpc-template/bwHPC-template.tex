@@ -13,16 +13,12 @@
   twoside     = true,
   titlepage   = true,
 ]{scrartcl}
-% Set text to sfseries
-\renewcommand*{\familydefault}{\sfdefault}
 
 % Postscript type 1 fonts
 % For Xelatex/Lualatex
-%\usepackage{fontspec}
+% \usepackage{fontspec}
 % For pdflatex
 \usepackage[utf8]{inputenc}
-% Latin modern font
-\usepackage{lmodern}
 
 % Language settings, please select one
 % English
@@ -57,7 +53,6 @@
 \begin{titlepage}
 % DO NOT CHANGE following 4 lines
 \thispagestyle{myheadings}
-\markright{\usekomafont{titlehead}\booktitle}
 \raggedright
 \vspace*{.05\textheight}
 
@@ -67,9 +62,9 @@
 \par}
 
 % Remove following 4 lines if no sublitle available
-\vspace{0.5\baselineskip}
+\vspace{\baselineskip}
 {\usekomafont{subtitle}
-\SubTitle % will be read from author.tex, or change here directly
+\SubTitle{} % will be read from author.tex, or change here directly
 \par}
 
 % DO NOT CHANGE following line
@@ -82,6 +77,7 @@
 % Corresponding author and ORCID, see last sections of this document
 % \hyperref[sec:cauthor]{AUTHOR} is an anchor to the corresponding author, please change if not main author
 % One author per line
+% Corresponding author info at the end
 \hyperref[sec:cauthor]{\MainAuthor}% will be read from author.tex, or change here directly
     \,\orcidlogo{https://orcid.org/0000-0003-4886-736X},
 Dirk von Suchodoletz%
@@ -104,6 +100,7 @@ eScience Abteilung, Albert-Ludwigs-Universität, Freiburg, Deutschland
 % % Corresponding author and ORCID, see last sections of this document
 % % \hyperref[sec:cauthor]{AUTHOR} is an anchor to the corresponding author, please change if not main author
 % % One author per line
+% % Corresponding author info at the end
 % \hyperref[sec:cauthor]{\MainAuthor}\textsuperscript{*},
 % Bernd Wiebelt\textsuperscript{*},
 % Dirk von Suchodoletz\textsuperscript{*},
@@ -124,7 +121,7 @@ eScience Abteilung, Albert-Ludwigs-Universität, Freiburg, Deutschland
 % \par}
 
 % DO NOT CHANGE following 4 lines
-\vspace{1.5\baselineskip}
+\vspace{\baselineskip}
 \let\endtitlepage\relax
 \end{titlepage}
 % Titlepage end
@@ -151,74 +148,86 @@ eScience Abteilung, Albert-Ludwigs-Universität, Freiburg, Deutschland
 
 %%% Start: Document %%%
 
-\begin{abstract}
-This is a style guide for contributions for the bwHPC Symposium 2024 in Freiburg.
+% Select EN or DE
+% English
+\section*{Abstract}
+% or German
+%\section*{Kurzfassung}
+This is a style guide for contributions to the bwHPC Symposium 2024 in Freiburg.
 Please read carefully.
-\end{abstract}
 
 
 % Section 1
 \section{Formatting}
 
-The following sections define the layout specifically for contributions for the bwHPC Symposium 2024 in Freiburg.
-Please read carefully.
+The following sections define the layout specifically for contributions to the bwHPC Symposium 2024 in Freiburg.
+Please read them carefully.
 
-If your code does not compile or you have errors or other questions,
-just send us the file or ask us how to solve it.
-We will correct and re-format all submissions before publication.
+If your code does not compile or you have errors or other questions, please send us the file or ask us how to solve the problem.
+We will correct and reformat all submissions before publication.
+
 
 % Section 1.1
 \subsection{Language Settings}
-Please use language specific formatting, except for dates.
+
+You can use language-specific formatting, except for dates.
+
 
 % Section 1.1.1
 \subsubsection{Dates}
-Dates must be formatted dd.mm.yyyy (e.g. 31.01.2018) unless it is code, shell
-output or file name.
+
+Dates should be formatted as dd.mm.yyyy or yyyy-mm-dd (e.g. 31.01.2018, 2018-01-31) unless they are code, shell output or filenames.
+Unfortunately, 31/01/2018 (UK) and 01/31/2018 (US) are ambiguous e.g. 01/02/2018.
+
 
 % Section 1.1.2
 \subsubsection{Quotes}
-This text is \enquote{quoted \enquote{automatically}} using
-\enquote{csquotes}\footnote{csquotes: \url{https://ctan.org/pkg/csquotes}, visited on 31.01.2024.}.
-Don't forget to \enquote{always} end your quote, otherwise your file won't compile.
-You can allways force \enquote*{inner/single} quotes.
+
+This text is \enquote{placed in quotation \enquote{marks automatically}} with \enquote{csquotes}.\footnote{csquotes: \url{https://ctan.org/pkg/csquotes}, visited on 31.01.2024.}
+You can force \enquote*{inner/single} quotation marks at any time.
+Remember to always \enquote{end your quote}, otherwise the file will not compile.
+
 
 % Section 1.1.2.1
-\paragraph{German Umlauts}
-German umlauts can be activated either by adding\lstinline|\"| in front of \"a
-letter or by using \verb|\usepackage[utf8]{inputenc}| (alread enabled in
-\lstinline|layout.tex|) and just wtiting \enquote{ä}.
-We will probably use \enquote{xelatex} with \verb|\usepackage{fontspec}| for the final document.
-Feel free to change that yourself in the header.
+\paragraph{German Umlauts.}
+
+German umlauts can either be activated by adding \lstinline|\"| in front of the letter \"a or by using \verb|\usepackage[utf8]{inputenc}| (already activated in \lstinline|layout.tex|).
+Then you can simply write \enquote{ä}.
+
+For UtF-8 we will probably use \enquote{xelatex} with \verb|\usepackage{fontspec}| for the final document.
+You are welcome to adjust the setting yourself in \lstinline|layout.tex|.
+In Overleaf, you can switch from \enquote{pdflatex} to \enquote{xelatex} in the document settings.
+
 
 % Section 1.2
 \subsection{Citation}
-For citations use Bibtex or Biber. Default is Biblatex with Bibtex8 backend but
-consider using Biblatex and Biber (see header for more information).
-Include your Bibtex/Biber file with \verb|\addbibresource{}| e.g.
+
+For citations, use Bibtex or Biber. Biblatex with Bibtex8 backend is the default for this document, but consider using Biblatex and Biber (see header for more information). Insert your Bibtex/Biber file with \verb|\addbibresource{}|. Example:
+
 \verb|\addbibresource{literature.bib}|.
-The final document will use Biber, which offer much more options.
-If you want to try it out, you should first convert your bib file to Biblatex e.g. with Jabref.
+
+The final document will use Biber, which offers many more options.
+If you want to try it out, you should first convert your bib file to Biblatex, e.g. with Jabref.
 
 Use \verb|\parencite{<ref>}| for citations.\footnote{Biblatex: \url{https://ctan.org/pkg/biblatex}, visited on 31.01.2024.}
-In the foramt directory you can find an example file for a Biblatex file with the publication
-\enquote{bwForCluster NEMO. Forschungscluster für die Wissenschaft}\parencite{bwhpc2019:janczyk_bwforcluster}.
+In the \verb|bwhpc-template| directory you will find a sample file for a Biblatex file with the publication \enquote{bwForCluster NEMO. Forschungscluster für die Wissenschaft}\parencite{bwhpc2019:janczyk_bwforcluster}.
+
 
 \subsection{Units}
-For units use the small space \lstinline|'10\,GB'|, e.g. 10\,GB.
-You can use packages \enquote{units}\footnote{units: \url{https://ctan.org/pkg/units}, visited on 31.01.2024},
-\enquote{siunitx}\footnote{siunitx: \url{https://ctan.org/pkg/siunitx}, visited on 31.01.2024}, as well.
-Please use SI units/prefixes\footnote{Metric Prefixes: \url{https://en.wikipedia.org/wiki/Metric_prefix}, visited on 31.01.2024..}
+
+For units, use the small/half space \lstinline|'10\,GB'|, e.g. 10\,GB.
+However, you can also use packages such as \enquote{units},\footnote{units: \url{https://ctan.org/pkg/units}, visited on 31.01.2024}
+or \enquote{siunitx}.\footnote{siunitx: \url{https://ctan.org/pkg/siunitx}, visited on 31.01.2024}
+Please use SI units/prefixes.\footnote{Metric Prefixes: \url{https://en.wikipedia.org/wiki/Metric_prefix}, visited on 31.01.2024}
+
 
 \subsection{Sections}
-The following sections exist for scrartcl. Sections have no end punctuation.
-Paragraphs need to be punctuated at the end.
-\verb|\section|,
-\verb|\subsection|,
-\verb|\subsubsection| and
-\verb|\paragraph|,
-\verb|\subparagraph|,
-expample:
+
+The following sections are available for \enquote{scrartcl}.
+Sections do not have end punctuation.
+Paragraphs must be punctuated at the end.
+
+\verb|\section|, \verb|\subsection|, \verb|\subsubsection| and \verb|\paragraph|, \verb|\subparagraph|, example:
 \begin{verbatim}
 \section{This is a First-Order Title}
 \subsection{This is a Second-Order Title}
@@ -227,56 +236,60 @@ expample:
 \subparagraph{This is a Fifth-Order Title.}
 \end{verbatim}
 
+
 \subsection{Listings and Code}
 
-For listings and code we suggest using \enquote{lstlisting}.
-\begin{lstlisting}[language=Python, caption=Implementation of ..., label=lst:python]
+For listings and code, we recommend using \enquote{lstlisting}.\footnote{Listings on Overleaf: \url{https://www.overleaf.com/learn/latex/Code_listing}, visited on 31.01.2024}
+\begin{lstlisting}[language=Python, caption=Implementation of ..., label=lst:numpy, numbers=left]
     import numpy as np
     ...
 \end{lstlisting}
 
+
 \section{Compiling \LaTeX}
 
-For \enquote{classic} Pdflatex and Bibtex,
-you can try to compile your files using the following commands:
-\begin{lstlisting}[language=Bash]
+For \enquote{classic} Pdflatex and Bibtex, you can try to compile your files with the following commands:
+\begin{lstlisting}[language=sh, caption=Build Document with Pdflatex and Bibtex, label=lst:pdflatex]
     pdflatex bwHPC-template.tex
     bibtex bwHPC-template
     pdflatex bwHPC-template.tex
     pdflatex bwHPC-template.tex
 \end{lstlisting}
 
-For Xelatex/Lualatex and Biber,
-you can try to compile your files using the following commands:
-\begin{lstlisting}[language=Bash]
+For Xelatex/Lualatex and Biber you can try to compile your files with the following commands (\autoref{lst:xelatex}):
+\begin{lstlisting}[language=sh, caption=Build Document with Xelatex and Biber, label=lst:xelatex]
     xelatex bwHPC-template.tex
     biber bwHPC-template
     xelatex bwHPC-template.tex
     xelatex bwHPC-template.tex
 \end{lstlisting}
 
-You can mix and match.
+You can mix and test \*latex and Bibtex/Biber as you wish.
 We will probably use Xelatex and Biblatex/Biber for the final document.
-This document was tested with Texlive 2020-2023.
+This document has been tested with Texlive 2020-2023.
 
-The Overleaf link for this template is:\\
-\url{https://www.overleaf.com/read/mwqtxndcsjgx#2b4c11}
+The Overleaf link for this template is:
+
+\url{https://www.overleaf.com/read/vbdzmrfjrntj#c56916}
 
 %%% END: Document %%%
 
 %%% START: Corresponding Author and ORCID %%%
 
+% Correspondence information, does not have to be main author 
 % Select EN or DE
 % English
 \subsubsection*{Corresponding Author}
 % or German
 %\subsubsection*{Korrespondenzautor}
 \label{sec:cauthor}
+
 Michael Janczyk:~\email{michael.janczyk@rz.uni-freiburg.de}\\
 eScience Abteilung, Rechenzentrum Albert-Ludwigs-Universität Freiburg,\\
 Hermann-Herder-Str. 10, 79104 Freiburg, Deutschland
 
 \subsubsection*{ORCID} % Optional, else remove
+
 Michael Janczyk\,\orcid{https://orcid.org/0000-0003-4886-736X}\\
 Dirk von Suchodoletz\,\orcid{https://orcid.org/0000-0002-4382-5104}\\
 Bernd Wiebelt\,\orcid{https://orcid.org/0000-0003-2771-4524}
